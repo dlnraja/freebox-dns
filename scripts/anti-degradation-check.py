@@ -43,7 +43,7 @@ BLOCKLISTS = [
     "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/multi.txt",
     "https://v.firebog.net/hosts/Admiral.txt",
     "https://small.oisd.nl/",
-    "https://urlhaus.abuse.ch/downloads/hostfile/",
+    "https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-hosts.txt",
 ]
 PAGES = [
     "https://dlnraja.github.io/freebox-dns/",

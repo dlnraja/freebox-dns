@@ -46,7 +46,7 @@ Les composants tiers conservent **leurs propres licences** — vérifiez-les ava
 | HaGeZi multi / popupads / tif.medium | `ublock` / `malware` | [github.com/hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists) | HaGeZi |
 | EasyPrivacy / AdguardDNS / Admiral (Firebog) | `ublock` / `anti_adblock` | [v.firebog.net](https://v.firebog.net/) | Firebog mirrors |
 | OISD small | `ublock` | [oisd.nl](https://oisd.nl/) | sjhgvr |
-| URLhaus | `malware` | [urlhaus.abuse.ch](https://urlhaus.abuse.ch/) | abuse.ch |
+| URLhaus (hosts mirror by malware-filter, since abuse.ch hostfile returns 410) | `malware` | [urlhaus.abuse.ch](https://urlhaus.abuse.ch/), [malware-filter](https://gitlab.com/malware-filter/urlhaus-filter) | abuse.ch, curbengh |
 | Spam404 | `malware` | [github.com/Spam404/lists](https://github.com/Spam404/lists) | Spam404 |
 | KADhosts | `malware` | [github.com/PolishFiltersTeam/KADhosts](https://github.com/PolishFiltersTeam/KADhosts) | Polish Filters Team |
 | DandelionSprout Anti-Malware | `malware` | [github.com/DandelionSprout/adfilt](https://github.com/DandelionSprout/adfilt) | Dandelion Sprout |
