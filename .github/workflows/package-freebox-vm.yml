@@ -60,7 +60,7 @@ jobs:
           assert m["name"] == "freebox-dns-vm"
           assert len(m["docker_images"]) >= 3
           assert m["dhcp_recommended"]["dns1"] == "HOST_IP"
-          assert m["dhcp_recommended"]["dns2"] == "9.9.9.10"
+          assert m["dhcp_recommended"]["dns2"] == "185.222.222.222"
           pkgs = pathlib.Path("packaging/freebox-vm/packages.txt").read_text().splitlines()
           pkgs = [p.strip() for p in pkgs if p.strip() and not p.startswith("#")]
           for p in ("docker.io", "docker-compose-v2", "git"):

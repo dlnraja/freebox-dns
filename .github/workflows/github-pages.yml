@@ -40,7 +40,7 @@ jobs:
           test -f site/guides/deploy-freebox.html
           test -f site/guides/usage.html
           grep -q 'freebox-dns' site/index.html
-          grep -q '9.9.9.10' site/guides/dhcp-safe.html
+          grep -q '185.222.222.222' site/guides/dhcp-safe.html
           # Steady-state: DNS1 = HOST_IP / resolver, DNS2 = SOS
           grep -q 'HOST_IP' site/guides/dhcp-safe.html
           grep -q 'DNS2' site/guides/dhcp-safe.html
