@@ -1,5 +1,8 @@
-# dnscrypt-proxy — DNSCrypt client path (Quad9 No Threat Blocking)
+# dnscrypt-proxy — DNSCrypt client path (Quad9 No Threat Blocking, LAST RESORT)
 #
+# Quad9 withdrew its DNS service from France on 2026-11-24 — these stamps are
+# kept because no other provider stamp can be invented, but this path is
+# legacy-only for French users. See docs/quad9.md.
 # Listens for plain DNS on container :53 and talks DNSCrypt to Quad9 .10 stamps.
 # Exposed on HOST as DNSCRYPT_PROXY_PORT (lab default 5359) — optional path,
 # does NOT replace dhcp DNS1/DNS2 and never binds :53 in prod.
@@ -24,8 +27,9 @@ ipv4_servers = true
 ipv6_servers = false
 
 # Same SOS pins as the rest of the stack (bootstrap only)
-bootstrap_resolvers = ['9.9.9.10:53', '194.242.2.2:53', '94.140.14.140:53']
-netprobe_address = '9.9.9.10:53'
+# Mullvad is dead (2026-11-02); Quad9 is last resort (withdrawn from France 2026-11-24).
+bootstrap_resolvers = ['185.222.222.222:53', '94.140.14.140:53', '45.11.45.11:53']
+netprobe_address = '185.222.222.222:53'
 
 block_ipv6 = false
 cache = true

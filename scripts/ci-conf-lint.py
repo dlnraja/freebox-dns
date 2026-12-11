@@ -43,7 +43,13 @@ def main() -> int:
 
     fr = (ROOT / "config/unbound/forward-records.conf").read_text(encoding="utf-8")
     for must in (
-        "dns.mullvad.net",
+        "dot.sb",
+        "ns0.fdn.fr",
+        "ns1.fdn.fr",
+        "blank.dnsforge.de",
+        "ledns.eu",
+        "dot.bortzmeyer.fr",
+        "dns.aquilenet.fr",
         "open.dns0.eu",
         "digitale-gesellschaft",
         "uncensoreddns",
@@ -92,14 +98,14 @@ def main() -> int:
     man = json.loads((ROOT / "packaging/freebox-vm/manifest.json").read_text(encoding="utf-8"))
     if man.get("dhcp_recommended", {}).get("dns1") != "HOST_IP":
         fail("manifest dns1")
-    if man.get("dhcp_recommended", {}).get("dns2") != "9.9.9.10":
+    if man.get("dhcp_recommended", {}).get("dns2") != "185.222.222.222":
         fail("manifest dns2")
 
     dhcp = json.loads((ROOT / "config/freebox/dhcp-dns.json").read_text(encoding="utf-8"))
     prod = dhcp.get("prod_recommended") or {}
     if prod.get("dhcp_dns_primary") != "${HOST_IP}":
         fail("dhcp-dns primary")
-    if prod.get("dhcp_dns_secondary") != "9.9.9.10":
+    if prod.get("dhcp_dns_secondary") != "185.222.222.222":
         fail("dhcp-dns secondary")
 
     env = (ROOT / ".env.example").read_text(encoding="utf-8")

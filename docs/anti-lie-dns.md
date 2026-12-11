@@ -17,7 +17,7 @@ Client
 ```
 
 1. Le probe `scripts/ooni-like-anti-lie.py` interroge des **résolveurs menteurs**
-   (gateway Freebox, ns0/ns1.free.fr) et des **contrôles** (UncensoredDNS, DG, Quad9 Unsecured, Mullvad, open.dns0).
+   (gateway Freebox, ns0/ns1.free.fr) et des **contrôles** (dns.sb, UncensoredDNS, DG, Quad9 Unsecured — dernier recours, open.dns0).
 2. Si le menteur renvoie sinkhole / NXDOMAIN / IP privée **alors que** les contrôles
    s’accordent sur des IP publiques → écriture dans `config/uncensor/hosts.generated`
    (+ `config/unbound/a-records.conf`).

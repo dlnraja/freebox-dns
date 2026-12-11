@@ -52,21 +52,21 @@
     <h2>Chaîne</h2>
     <pre><code>Clients  →  Routeur DHCP (ou DNS manuel)
                DNS1 = IP_RESOLVEUR   (Pi / VM / Windows)
-               DNS2 = 9.9.9.10      (SOS Quad9)
+               DNS2 = 185.222.222.222  (SOS dns.sb)
                     →
                freebox-dns (:53)</code></pre>
 
     <h2>Configurer le routeur</h2>
     <ol>
       <li>Réservez l’IP du résolveur (bail fixe).</li>
-      <li>DHCP → DNS personnalisés : <strong>DNS1 = IP résolveur</strong>, DNS2 = <code>9.9.9.10</code>.</li>
+      <li>DHCP → DNS personnalisés : <strong>DNS1 = IP résolveur</strong>, DNS2 = <code>185.222.222.222</code> (dns.sb).</li>
       <li>Sur Freebox OS : Paramètres → Mode avancé → <strong>DHCP</strong> (mêmes valeurs).</li>
       <li>Reconnectez le Wi‑Fi / <code>ipconfig /renew</code>.</li>
     </ol>
 
     <h2>Vérifier</h2>
     <pre><code>Get-DnsClientServerAddress -AddressFamily IPv4
-# Attendu : IP_RESOLVEUR puis 9.9.9.10
+# Attendu : IP_RESOLVEUR puis 185.222.222.222
 
 Resolve-DnsName example.com -Server IP_RESOLVEUR
 # ou : dig @IP_RESOLVEUR example.com +short</code></pre>

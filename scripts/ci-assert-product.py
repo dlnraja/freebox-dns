@@ -18,22 +18,22 @@ def main() -> int:
     prod = dhcp.get("prod_recommended") or {}
     if prod.get("dhcp_dns_primary") != "${HOST_IP}":
         errors.append(f"dhcp-dns.json primary={prod.get('dhcp_dns_primary')!r} want ${{HOST_IP}}")
-    if prod.get("dhcp_dns_secondary") != "9.9.9.10":
-        errors.append(f"dhcp-dns.json secondary={prod.get('dhcp_dns_secondary')!r} want 9.9.9.10")
+    if prod.get("dhcp_dns_secondary") != "185.222.222.222":
+        errors.append(f"dhcp-dns.json secondary={prod.get('dhcp_dns_secondary')!r} want 185.222.222.222")
 
     man = json.loads((ROOT / "packaging/freebox-vm/manifest.json").read_text(encoding="utf-8"))
     rec = man.get("dhcp_recommended") or {}
     if rec.get("dns1") != "HOST_IP":
         errors.append(f"manifest dns1={rec.get('dns1')!r} want HOST_IP")
-    if rec.get("dns2") != "9.9.9.10":
-        errors.append(f"manifest dns2={rec.get('dns2')!r} want 9.9.9.10")
+    if rec.get("dns2") != "185.222.222.222":
+        errors.append(f"manifest dns2={rec.get('dns2')!r} want 185.222.222.222")
 
     modes = json.loads((ROOT / "config/blocky/modes.json").read_text(encoding="utf-8"))
     mdh = modes.get("dhcp") or {}
     if "HOST_IP" not in str(mdh.get("dns1", "")):
         errors.append("modes.json dhcp.dns1 must mention HOST_IP")
-    if mdh.get("dns2_sos") != "9.9.9.10" and "9.9.9.10" not in str(mdh.get("dns2", "")):
-        errors.append("modes.json dhcp must list SOS 9.9.9.10 as dns2")
+    if mdh.get("dns2_sos") != "185.222.222.222" and "185.222.222.222" not in str(mdh.get("dns2", "")):
+        errors.append("modes.json dhcp must list SOS 185.222.222.222 as dns2")
 
     # Docs / site: steady-state must not recommend DNS1=9.9.9.10 alone
     bad_patterns = [
@@ -50,8 +50,8 @@ def main() -> int:
 
     # Positive markers
     wifi = (ROOT / "docs/wifi-lan.md").read_text(encoding="utf-8")
-    if "DNS1" in wifi and "9.9.9.10" in wifi and "IP_RESOLVEUR" not in wifi and "résolveur" not in wifi.lower():
-        # soft: just ensure DNS2 SOS mentioned near 9.9.9.10
+    if "DNS1" in wifi and "185.222.222.222" in wifi and "IP_RESOLVEUR" not in wifi and "résolveur" not in wifi.lower():
+        # soft: just ensure DNS2 SOS mentioned near 185.222.222.222
         if "DNS2" not in wifi:
             errors.append("docs/wifi-lan.md missing DNS2")
 

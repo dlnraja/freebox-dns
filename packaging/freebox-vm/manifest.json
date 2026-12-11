@@ -57,15 +57,15 @@
     "dot_libre": "HOST_IP:853 (prod) / 8853 (lab)",
     "dot_secure": "HOST_IP:8854",
     "doq_libre": "HOST_IP:853/udp (prod) / 8853/udp (lab)",
-    "dnscrypt_proxy": "HOST_IP:5359 (→ Quad9 DNSCrypt nofilter)",
+    "dnscrypt_proxy": "HOST_IP:5359 (→ Quad9 DNSCrypt nofilter, last resort — withdrawn from France 2026-11-24)",
     "dnscrypt_server": "HOST_IP:8443 (profile dnscrypt-server)",
     "blocky_ui": "HOST_IP:3080",
     "client_profiles": "config/clients/generated/"
   },
   "dhcp_recommended": {
     "dns1": "HOST_IP",
-    "dns2": "9.9.9.10",
-    "note": "DNS1=resolver (Pi/VM/Windows) :53, DNS2=SOS Quad9 9.9.9.10 — machine always-on"
+    "dns2": "185.222.222.222",
+    "note": "DNS1=resolver (Pi/VM/Windows) :53, DNS2=SOS dns.sb 185.222.222.222 — machine always-on"
   },
   "import_freebox_os": {
     "format": "qcow2",

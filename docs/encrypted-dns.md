@@ -10,10 +10,10 @@ Voir aussi : [filtering.md](filtering.md) · [quad9.md](quad9.md) · [`config/dn
 | **DoH** (HTTPS) | `:8453` `/dns-query` | `:8444` | Firefox, Chrome, iOS |
 | **DoT** (TLS :853) | `:8853` lab / `:853` prod | `:8854` | Android apps, Stuby |
 | **DoQ** (QUIC) | `:8853/udp` lab / `:853/udp` prod | — | AdGuard / dnsproxy |
-| **DNSCrypt** proxy | `:5359` → Quad9 nofilter | — | Tests / fallback chiffré |
+| **DNSCrypt** proxy | `:5359` → Quad9 nofilter (dernier recours — Quad9 retiré de France 2026-11-24) | — | Tests / fallback chiffré |
 | **DNSCrypt** server | `:8443` `sdns://` (profile) | — | Nebulo, dnscrypt-proxy |
 
-DHCP reste **Do53 only** : DNS1=`HOST_IP`, DNS2=`9.9.9.10` (SOS) — le chiffrement se fait vers le résolveur (DoH/DoT/DoQ/DNSCrypt), pas dans le DHCP.
+DHCP reste **Do53 only** : DNS1=`HOST_IP`, DNS2=`185.222.222.222` (SOS dns.sb) — le chiffrement se fait vers le résolveur (DoH/DoT/DoQ/DNSCrypt), pas dans le DHCP.
 
 ```bash
 bash scripts/generate-certs.sh
@@ -29,7 +29,7 @@ docker compose --profile dnscrypt-server up -d dnscrypt-libre
 
 1. **DHCP** (après health) — Do53 :
    - DNS1 = IP du résolveur (Pi / VM / Windows)
-   - DNS2 = `9.9.9.10` (Quad9 No Threat Blocking, SOS)
+   - DNS2 = `185.222.222.222` (dns.sb, SOS — Quad9 retiré de France 2026-11-24)
 2. **DoH** : `https://HOST_IP:8453/dns-query` (libre) · `:8444` (secure)
 3. **DoT** : `tls://HOST_IP:853` (prod) / `:8853` (lab)
 4. **DoQ** : `quic://HOST_IP:853` (prod, libre only)
@@ -42,13 +42,13 @@ docker compose --profile dnscrypt-server up -d dnscrypt-libre
 
 ```text
 Do53 / DoH / DoT / DoQ  →  dns-libre / Blocky  →  Unbound (DoT catalogue)
-DNSCrypt :5359          →  dnscrypt-proxy      →  Quad9 DNSCrypt nofilter
+DNSCrypt :5359          →  dnscrypt-proxy      →  Quad9 DNSCrypt nofilter (dernier recours — retiré de France 2026-11-24)
 DNSCrypt :8443 (opt.)   →  dnscrypt-libre      →  dns-libre → Unbound
 ```
 
 ## Fallbacks chiffrés (amont dns-libre)
 
-Si Unbound est down : DoH/DoT Mullvad, `dns10.quad9.net`, AdGuard NF, etc. — `config/dnsproxy/dns-libre.yaml`.
+Si Unbound est down : DoH/DoT dns.sb, FDN, DNSForge Blank, ledns.eu, bortzmeyer, Aquilenet, La Contre-Voie (DoH), AdGuard NF, puis `dns10.quad9.net` en dernier recours — `config/dnsproxy/dns-libre.yaml`. Mullvad est mort (2026-11-02), Quad9 retiré de France (2026-11-24).
 
 ### Quad9 DoH = HTTP/2 minimum
 
@@ -64,7 +64,7 @@ dig @$HOST_IP -p 5356 example.com +short
 # DoH
 curl -sk "https://$HOST_IP:8453/dns-query?name=example.com&type=A"
 
-# DNSCrypt proxy (→ Quad9 via DNSCrypt)
+# DNSCrypt proxy (→ Quad9 via DNSCrypt — dernier recours, retiré de France 2026-11-24)
 dig @$HOST_IP -p 5359 example.com +short
 
 # Suite health (inclut DNSCrypt proxy si up)

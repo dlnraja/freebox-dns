@@ -44,9 +44,9 @@
     "dnscrypt_server": "192.168.1.71:8443 (profile dnscrypt-server)"
   },
   "sos_plain": [
-    "9.9.9.10",
-    "194.242.2.2",
-    "94.140.14.140"
+    "185.222.222.222",
+    "94.140.14.140",
+    "45.11.45.11"
   ],
   "cert": "certs/server.crt (self-signed \u2014 install/trust on clients for DoH/DoT)",
   "dnscrypt": {
@@ -57,7 +57,7 @@
   },
   "freebox_os": {
     "dhcp_dns1_resolver": "192.168.1.71",
-    "dhcp_dns2_sos": "9.9.9.10",
+    "dhcp_dns2_sos": "185.222.222.222",
     "modes_doc": "docs/modes.md"
   }
 }

@@ -2,6 +2,12 @@
 """
 Quad9 operational checks (CaptainDNS / Quad9 docs).
 
+NOTE (2026-12-11): Quad9 withdrew its DNS service from France on 2026-11-24
+(Paris court decision, beIN request) — 9.9.9.10 is no longer the SOS, it is a
+last-resort path kept for use outside France. This script is a diagnostic for
+that demoted path, not a gate for the SOS (see docs/quad9.md). It is
+informational in scripts/health-check.sh.
+
 - SOS 9.9.9.10 still answers (uncensored path)
 - Secure 9.9.9.9 still blocks isitblocked.org (AUTHORITY 0) when reachable
 - DoH endpoints speak HTTP/2 (required since 2025-12-15)

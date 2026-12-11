@@ -10,7 +10,7 @@ Sans Freebox : même paire DNS sur n’importe quel routeur — [docs/wifi-lan.m
 | Champ | Valeur |
 | --- | --- |
 | **DNS1** (résolveur) | `HOST_IP` — dns-libre `:53` |
-| **DNS2** (SOS) | `9.9.9.10` (Quad9 — [quad9.md](../../docs/quad9.md)) |
+| **DNS2** (SOS) | `185.222.222.222` (dns.sb — sans filtrage) |
 
 DoH (vers la même machine) :
 

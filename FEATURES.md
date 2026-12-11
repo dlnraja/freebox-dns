@@ -13,9 +13,9 @@ Checklist of product goals delivered since the start of the project.
 - [x] Max **uncensoring** DoT catalogue + plain SOS reachable on Free ISP
 - [x] **Pi-hole-like** gravity via Blocky (+ uBlock DNS + anti–anti-adblock)
 - [x] DoH / DoT / DoQ (libre) · DoH / DoT (Blocky modes)
-- [x] DNSCrypt proxy (→ Quad9 nofilter) + optional LAN DNSCrypt server
+- [x] DNSCrypt proxy (→ Quad9 nofilter, dernier recours — Quad9 retiré de France 2026-11-24) + optional LAN DNSCrypt server
 - [x] Freebox OS **VM ARM64** QCOW2 + cloud-init all-in-one
-- [x] Safe DHCP: SOS `9.9.9.10` + DNS2 = VM (never PC as LAN resolver)
+- [x] Safe DHCP: SOS `185.222.222.222` (dns.sb) + DNS2 = VM (never PC as LAN resolver)
 - [x] Anti–DNS menteur (OONI-like) + web-connectivity lite
 - [x] Credits + **GitHub Pages** illustrated guides
 - [x] Wi‑Fi / LAN operator guide
@@ -24,7 +24,7 @@ Checklist of product goals delivered since the start of the project.
 - [x] Automated CI: regen PRs, release tags, Dependabot, docs-ci, weekly qcow2
 - [x] Anti-degradation watchdog (SOS/DoT/lists/Pages/invariants → issue)
 - [x] Link-health + stale automation
-- [x] Quad9 ops check (SOS `.10`, `isitblocked`, DoH HTTP/2)
+- [x] Quad9 ops check (SOS `.10` déclassé, `isitblocked`, DoH HTTP/2 — diagnostic non bloquant depuis la France)
 
 ## Pi-hole-like (Blocky)
 

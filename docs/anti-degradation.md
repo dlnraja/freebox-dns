@@ -28,11 +28,11 @@ ANTI_DEGRADATION_INVARIANTS_ONLY=1 python3 scripts/anti-degradation-check.py
 
 ## Ce qui est surveillé
 
-1. **SOS UDP** `9.9.9.10` / Mullvad / AdGuard encore joignables  
+1. **SOS UDP** `185.222.222.222` / `94.140.14.140` / `45.11.45.11` encore joignables
 2. **DoT catalogue** (DNS names résolvables)  
 3. **Gravity URLs** HTTP 200  
 4. **GitHub Pages** live  
-5. **Invariants repo** : pins SOS, `sos_plain`, Unbound `forward-first`, queryLog Blocky, cache Unbound, ordre forward Quad9 avant UncensoredDNS  
+5. **Invariants repo** : pins SOS, `sos_plain`, Unbound `forward-first`, queryLog Blocky, cache Unbound, ordre forward dns.sb avant UncensoredDNS
 6. **Générateur Blocky** encore exécutable  
 
 Échecs **durs** (invariants) → exit 1 + issue.  

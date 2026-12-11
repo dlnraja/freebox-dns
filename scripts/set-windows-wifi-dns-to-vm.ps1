@@ -1,11 +1,11 @@
 # Point this Windows Wi-Fi client at your LAN DNS resolver (Admin).
 # Prefer setting the same pair on the router DHCP so phones/TVs follow.
-# DNS1 = resolver (Pi / VM / this Windows host) · DNS2 = SOS Quad9
+# DNS1 = resolver (Pi / VM / this Windows host) · DNS2 = SOS dns.sb
 
 param(
   [string]$Interface = "Wi-Fi",
   [string]$ResolverDns = "192.168.1.71",
-  [string]$Sos = "9.9.9.10",
+  [string]$Sos = "185.222.222.222",
   # Legacy alias
   [Alias("VmDns")]
   [string]$VmDns = ""

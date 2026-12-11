@@ -88,6 +88,6 @@ runcmd:
 
 final_message: |
   freebox-dns VM ready.
-  DHCP: DNS1=this-VM-IP DNS2=9.9.9.10 (SOS)
+  DHCP: DNS1=this-VM-IP DNS2=185.222.222.222 (SOS dns.sb)
   DoH libre: https://THIS_IP:8453/dns-query
   SSH: debian / freeboxdns (change after first login)

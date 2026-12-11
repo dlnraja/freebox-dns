@@ -13,7 +13,7 @@
       "bit": "uncensored",
       "display_name": "Libre / Uncensored",
       "inspired_by_pins": ["FREEBOX_DNS_1", "FREEBOX_DNS_2", "FREEBOX_DNS_3"],
-      "tagline": "Full answers — Quad9 Unsecured + Mullvad + AdGuard NF (+ DoT catalog)"
+      "tagline": "Full answers — dns.sb + AdGuard NF (+ DoT catalog)"
     },
     "dns_secure": {
       "bit": "threat-local",
@@ -48,12 +48,12 @@
       "antipub": "hosts → pihole + ublock + anti_adblock → Unbound",
       "secure": "hosts → pihole + ublock + anti_adblock + malware → Unbound"
     },
-    "note": "Sur Windows, 5353 est souvent pris (mDNS). En lab Freebox DHCP ne pousse que le port 53 — utiliser overlay prod ou forwarder. DNSCrypt :5359 = proxy→Quad9 ; :8443 = serveur LAN (profile)."
+    "note": "Sur Windows, 5353 est souvent pris (mDNS). En lab Freebox DHCP ne pousse que le port 53 — utiliser overlay prod ou forwarder. DNSCrypt :5359 = proxy→Quad9 nofilter (dernier recours — Quad9 retiré de France 2026-11-24) ; :8443 = serveur LAN (profile)."
   },
   "prod_recommended": {
     "dhcp_dns_primary": "${HOST_IP}",
-    "dhcp_dns_secondary": "9.9.9.10",
-    "comment": "DNS1 = freebox-dns on HOST_IP :53 (the product). DNS2 = SOS Quad9 9.9.9.10 No Threat Blocking, no ECS. Test dig @HOST_IP before changing router DHCP. See docs/wifi-lan.md + docs/quad9.md."
+    "dhcp_dns_secondary": "185.222.222.222",
+    "comment": "DNS1 = freebox-dns on HOST_IP :53 (the product). DNS2 = SOS dns.sb 185.222.222.222, no filtering, no logs. Test dig @HOST_IP before changing router DHCP. See docs/wifi-lan.md + docs/quad9.md (Quad9 withdrawn from France 2026-11-24)."
   },
   "dual_personality_ideal": {
     "option_a_two_ips": {
@@ -63,7 +63,7 @@
     },
     "option_b_single_ip": {
       "dns1": "${HOST_IP}",
-      "dns2": "9.9.9.10",
+      "dns2": "185.222.222.222",
       "secure_via": "DoH https://${HOST_IP}:8444/dns-query or clients pointed to :5354"
     }
   },
@@ -84,7 +84,7 @@
   },
   "dnscrypt_clients": {
     "proxy_plain": "${HOST_IP}:5359",
-    "proxy_note": "Do53 in → DNSCrypt out to Quad9 nofilter",
+    "proxy_note": "Do53 in → DNSCrypt out to Quad9 nofilter (last resort — Quad9 withdrawn from France 2026-11-24)",
     "server_port": 8443,
     "server_stamp_file": "config/clients/generated/dnscrypt-stamp.txt",
     "quad9_nofilter_stamps": "config/dnscrypt/quad9-nofilter.stamps",
@@ -106,11 +106,21 @@
     ]
   },
   "fallback_pins_order": [
-    "9.9.9.10",
-    "149.112.112.10",
-    "194.242.2.2",
+    "185.222.222.222",
     "94.140.14.140",
+    "45.11.45.11",
     "94.140.14.141",
+    "51.75.96.82",
+    "51.89.95.33",
+    "151.115.80.165",
+    "84.200.69.80",
+    "84.200.70.40",
+    "138.199.149.249",
+    "78.47.71.194",
+    "193.70.85.11",
+    "45.67.81.23",
+    "185.233.100.100",
+    "185.233.100.101",
     "193.110.81.254",
     "146.255.56.98",
     "116.202.176.26",
@@ -118,6 +128,8 @@
     "37.27.125.213",
     "80.211.208.74",
     "76.76.2.5",
+    "9.9.9.10",
+    "149.112.112.10",
     "192.168.1.254",
     "45.90.28.0"
   ],
@@ -138,6 +150,7 @@
     "45.90.28.0",
     "212.27.32.5",
     "213.228.0.168",
+    "194.242.2.2",
     "8.8.8.8",
     "1.1.1.1",
     "1.0.0.1",

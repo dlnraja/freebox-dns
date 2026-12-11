@@ -7,7 +7,7 @@
 Appareils  →  routeur (DHCP)  ou  DNS manuel sur l’appareil
                  │
                  DNS1 = IP_RESOLVEUR   ← Pi / VM / Windows (ce projet)
-                 DNS2 = 9.9.9.10      ← SOS Quad9 (si la machine est down)
+                 DNS2 = 185.222.222.222  ← SOS dns.sb (si la machine est down)
                  │
                  ▼
             freebox-dns (:53)
@@ -20,7 +20,7 @@ Aucune Freebox n’est requise : tout routeur qui laisse régler les DNS DHCP co
 1. IP **fixe** ou bail réservé pour la machine résolveur.
 2. DHCP → DNS personnalisés :
    - **DNS1** = IP du résolveur
-   - **DNS2** = `9.9.9.10` (recommandé)
+   - **DNS2** = `185.222.222.222` (dns.sb, recommandé)
 3. Reconnecter le Wi‑Fi / `ipconfig /renew`.
 
 ### Si vous avez une Freebox

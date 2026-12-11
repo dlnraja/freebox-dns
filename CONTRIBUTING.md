@@ -4,7 +4,7 @@ Thanks for improving **freebox-dns** — a **LAN-only** DNS resolver (Pi / Freeb
 
 ## Ground rules
 
-1. **DNS1** = resolver host IP · **DNS2** = SOS `9.9.9.10` — never put a sleeping laptop in router DHCP.
+1. **DNS1** = resolver host IP · **DNS2** = SOS `185.222.222.222` (dns.sb) — never put a sleeping laptop in router DHCP.
 2. **LAN only** — never publish DNS/DoH on `0.0.0.0` or open router NAT for `:53` / `:853` / DoH ([docs/lan-only.md](docs/lan-only.md)).
 3. **Do not** commit secrets: `.env`, `.freebox-token.json`, private dumps with UID/address.
 4. Prefer regenerating generated files over hand-edits.
@@ -27,7 +27,7 @@ After changing `HOST_IP` in `.env`, **regen client profiles** so DoH URLs match 
 | --- | --- | --- |
 | `HOST_IP` | PC LAN IP (tests only) | Machine that will be **DNS1** |
 | Compose | `docker compose up -d` | `+ docker-compose.prod.yml` (+ `arm64.yml` if ARM) |
-| Router DHCP | **Never** point at lab PC | DNS1=`HOST_IP` DNS2=`9.9.9.10` |
+| Router DHCP | **Never** point at lab PC | DNS1=`HOST_IP` DNS2=`185.222.222.222` |
 | Windows salon | — | [docs/deploy-windows.md](docs/deploy-windows.md) (no Docker) |
 
 `.env.example` uses a **placeholder** `192.168.1.50` — replace on the real host.

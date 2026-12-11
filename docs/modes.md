@@ -61,7 +61,7 @@ Source machine : [`config/blocky/modes.json`](../config/blocky/modes.json) (rég
 
 | DNS1 | DNS2 |
 | --- | --- |
-| IP du résolveur = **uncensored** `:53` | SOS `9.9.9.10` (Quad9) |
+| IP du résolveur = **uncensored** `:53` | SOS `185.222.222.222` (dns.sb) |
 
 Les modes `malware` / `antipub` / `secure` se choisissent par **port Do53**, **DoH** ou profil généré — **ne jamais** mettre un mode filtré seul en DNS1 sans filet SOS.
 

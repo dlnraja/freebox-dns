@@ -28,7 +28,7 @@ Freebox OS accepte une **image disque `.qcow2`** (pas d’OVA).
 3. Freebox OS → **VM** → **Ajouter** → **image de disque existante** → `freebox-dns.qcow2`.
 4. **2 vCPU** · **2048 Mo** · **LAN** · OS **debian**.
 5. Monter **`freebox-dns-cidata.iso`** en **CD-ROM virtuel** (cloud-init 1er boot).
-6. Démarrer → noter l’IP LAN → DHCP : **DNS1 = IP_VM**, **DNS2 = `9.9.9.10`** (SOS). Voir [wifi-lan.md](wifi-lan.md).
+6. Démarrer → noter l’IP LAN → DHCP : **DNS1 = IP_VM**, **DNS2 = `185.222.222.222`** (SOS dns.sb). Voir [wifi-lan.md](wifi-lan.md).
 
 Détail : [`packaging/freebox-os-import/IMPORT-FREEBOX-OS.md`](../packaging/freebox-os-import/IMPORT-FREEBOX-OS.md).
 

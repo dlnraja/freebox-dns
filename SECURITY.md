@@ -24,7 +24,7 @@ Do **not** open a public issue with exploit details for LAN exposure bugs.
 ## Hardening checklist for operators
 
 1. Change default VM password (`debian` / cloud-init) after first boot.
-2. DHCP: DNS1 = resolver `HOST_IP`, DNS2 = SOS `9.9.9.10` — only after `dig @HOST_IP` works.
+2. DHCP: DNS1 = resolver `HOST_IP`, DNS2 = SOS `185.222.222.222` (dns.sb) — only after `dig @HOST_IP` works.
 3. Never publish compose ports on `0.0.0.0` — run `python3 scripts/assert-lan-only.py`.
 4. **Never** create router/Freebox port-forwards for `53` / `853` / DoH / Blocky UI.
 5. Trust DoH cert only on devices you control (`certs/server.crt`).

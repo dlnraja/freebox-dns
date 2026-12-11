@@ -27,10 +27,10 @@ OUT = UNC / "hosts.critical"
 OUT_UNBOUND = ROOT / "config" / "unbound" / "a-records.critical.conf"
 # Prefer SOS UDP-reachable; keep DoT-only peers as soft extras
 CONTROLS = [
-    "9.9.9.10",
-    "194.242.2.2",
+    "185.222.222.222",
     "94.140.14.140",
-    "149.112.112.10",
+    "45.11.45.11",
+    "51.75.96.82",
     "193.110.81.254",
 ]
 

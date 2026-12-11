@@ -54,7 +54,7 @@
       <img class="callout-icon" src="../assets/warning-sos.svg" width="48" height="48" alt="">
       <div>
         <h3>DNS1 = résolveur</h3>
-        <p>DNS1 = IP du résolveur · DNS2 = <code>9.9.9.10</code> (SOS). Testez <code>dig @IP</code> avant de changer le DHCP.</p>
+        <p>DNS1 = IP du résolveur · DNS2 = <code>185.222.222.222</code> (SOS dns.sb). Testez <code>dig @IP</code> avant de changer le DHCP.</p>
         <a href="wifi-lan.html">Wi‑Fi / LAN →</a> · <a href="dhcp-safe.html">DHCP sûr →</a>
       </div>
     </div>
@@ -70,7 +70,7 @@
             <thead><tr><th>Priorité</th><th>Valeur</th></tr></thead>
             <tbody>
               <tr><td>DNS1</td><td><code>HOST_IP</code> (résolveur freebox-dns)</td></tr>
-              <tr><td>DNS2</td><td><code>9.9.9.10</code> (SOS Quad9)</td></tr>
+              <tr><td>DNS2</td><td><code>185.222.222.222</code> (SOS dns.sb)</td></tr>
             </tbody>
           </table>
         </div>
@@ -87,7 +87,7 @@
         <tr><td><strong>DoH</strong></td><td><code>:8453/dns-query</code></td><td><code>:8444/dns-query</code></td><td>Firefox, Chrome, iOS</td></tr>
         <tr><td><strong>DoT</strong></td><td>:8853 lab / :853 prod</td><td>:8854</td><td>Android apps</td></tr>
         <tr><td><strong>DoQ</strong></td><td>:8853/udp</td><td>—</td><td>dnsproxy clients</td></tr>
-        <tr><td><strong>DNSCrypt</strong> proxy</td><td>:5359 → Quad9</td><td>—</td><td>tests / fallback</td></tr>
+        <tr><td><strong>DNSCrypt</strong> proxy</td><td>:5359 → Quad9 (dernier recours)</td><td>—</td><td>tests / fallback</td></tr>
         <tr><td><strong>DNSCrypt</strong> server</td><td>:8443 <code>sdns://</code></td><td>—</td><td>Nebulo, dnscrypt-proxy</td></tr>
       </tbody>
     </table>
@@ -186,7 +186,7 @@ flowchart LR
         <li><a href="https://github.com/AdguardTeam/dnsproxy">dnsproxy</a> — DoH/DoT/DoQ</li>
         <li><a href="https://github.com/0xERR0R/blocky">Blocky</a> — filtrage + UI</li>
         <li>RFC 8484 (DoH) · RFC 7858 (DoT) · RFC 9250 (DoQ)</li>
-        <li><a href="https://blog.uncensoreddns.org/">UncensoredDNS</a> — pin SOS #1</li>
+        <li><a href="https://blog.uncensoreddns.org/">UncensoredDNS</a> — DoT uncensoring</li>
       </ul>
       <p class="doc-link">Équivalents Markdown : <a href="https://github.com/dlnraja/freebox-dns/blob/main/docs/freebox.md">freebox.md</a> · <a href="https://github.com/dlnraja/freebox-dns/blob/main/docs/encrypted-dns.md">encrypted-dns.md</a> · <a href="https://github.com/dlnraja/freebox-dns/blob/main/docs/dns-pins.md">dns-pins.md</a></p>
     </section>

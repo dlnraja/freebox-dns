@@ -47,10 +47,11 @@
           <thead><tr><th>Priorité</th><th>IP</th><th>Service</th></tr></thead>
           <tbody>
             <tr><td>DNS1</td><td><code>HOST_IP</code></td><td>Résolveur freebox-dns (Pi / VM / Windows)</td></tr>
-            <tr><td>DNS2</td><td><code>9.9.9.10</code></td><td>Quad9 No Threat Blocking (SOS si la machine tombe)</td></tr>
+            <tr><td>DNS2</td><td><code>185.222.222.222</code></td><td>dns.sb — sans filtrage, sans log (SOS si la machine tombe)</td></tr>
           </tbody>
         </table>
-        <p>Si la VM tombe, le LAN continue via Quad9 Unsecured. Si la VM répond, elle sert dns-libre en DNS2 — <strong>toujours deux entrées</strong>.</p>
+        <p>Si la VM tombe, le LAN continue via dns.sb. Si la VM répond, elle sert dns-libre en DNS2 — <strong>toujours deux entrées</strong>.</p>
+        <p><strong>Changement du 11 décembre 2026 :</strong> l'ancien SOS Quad9 <code>9.9.9.10</code> ne sert plus les utilisateurs en France depuis le 24 novembre 2026, et Mullvad <code>194.242.2.2</code> est mort depuis le 2 novembre 2026. Détail : <a href="https://github.com/dlnraja/freebox-dns/blob/main/docs/quad9.md">docs/quad9.md</a>.</p>
       </div>
     </div>
 
@@ -64,8 +65,9 @@
       </ul>
     </div>
 
-    <h2>Tests Quad9 (CaptainDNS)</h2>
-    <pre><code># SOS unfiltered — doit résoudre isitblocked.org
+    <h2>Tests Quad9 (CaptainDNS — chemin déclassé, hors de France)</h2>
+    <p>Quad9 ne sert plus les utilisateurs en France depuis le 24 novembre 2026 : ces tests ne passent plus depuis un LAN français (c'est attendu).</p>
+    <pre><code># SOS unfiltered — doit résoudre isitblocked.org (hors de France seulement)
 dig @9.9.9.10 isitblocked.org +short
 
 # Secure distant — NXDOMAIN (AUTHORITY 0 = block Quad9)
@@ -78,15 +80,16 @@ python scripts/quad9-ops-check.py
 dig +short txt proto.on.quad9.net.</code></pre>
     <p>Ne mélangez jamais <code>9.9.9.9</code> et <code>9.9.9.10</code> dans le DHCP. Doc : <a href="https://github.com/dlnraja/freebox-dns/blob/main/docs/quad9.md">docs/quad9.md</a> · <a href="https://www.captaindns.com/fr/blog/dns-9999-quad9">CaptainDNS</a>.</p>
 
-    <h2>Pourquoi DNS2 = <code>9.9.9.10</code> (SOS Quad9)</h2>
-    <p>Adresse officielle <strong>No Threat Blocking</strong> : pas de filtre malware chez Quad9, <strong>pas d’ECS</strong> (privacy).
+    <h2>Pourquoi DNS2 = <code>185.222.222.222</code> (SOS dns.sb)</h2>
+    <p>Résolveur <strong>sans filtrage</strong> (sauf obligations légales), <strong>sans log</strong>, sans ECS, DNSSEC (xTom, Allemagne, anycast mondial).
     C’est le <strong>filet</strong> (DNS2) si le résolveur local tombe. Le filtrage pub/malware se fait en local sur <code>dns-secure</code>.
     En régime normal : <strong>DNS1 = HOST_IP</strong> (ce projet).</p>
+    <p>Ancien SOS : Quad9 No Threat Blocking <code>9.9.9.10</code> — retiré de France le 24 novembre 2026, dernier recours hors de France seulement. Mullvad <code>194.242.2.2</code> : service mort le 2 novembre 2026.</p>
     <table>
       <thead><tr><th>IP</th><th>Service</th><th>Chez nous</th></tr></thead>
       <tbody>
         <tr><td><code>9.9.9.9</code></td><td>Secure (threat blocking)</td><td>Exclu — filtre distant</td></tr>
-        <tr><td><code>9.9.9.10</code></td><td>No Threat Blocking, sans ECS</td><td><strong>SOS #1</strong></td></tr>
+        <tr><td><code>9.9.9.10</code></td><td>No Threat Blocking, sans ECS</td><td>Dernier recours — retiré de France 2026-11-24</td></tr>
         <tr><td><code>9.9.9.11</code></td><td>Secure + ECS</td><td>Exclu</td></tr>
         <tr><td><code>9.9.9.12</code></td><td>No Threat Blocking + ECS</td><td>Exclu (ECS)</td></tr>
       </tbody>
@@ -98,9 +101,10 @@ dig +short txt proto.on.quad9.net.</code></pre>
     <table>
       <thead><tr><th>Priorité</th><th>IP</th><th>Nom</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td><code>9.9.9.10</code></td><td>Quad9 No Threat Blocking</td></tr>
-        <tr><td>2</td><td><code>194.242.2.2</code></td><td>Mullvad Unfiltered</td></tr>
-        <tr><td>3</td><td><code>94.140.14.140</code></td><td>AdGuard Non-filtering</td></tr>
+        <tr><td>1</td><td><code>185.222.222.222</code></td><td>dns.sb</td></tr>
+        <tr><td>2</td><td><code>94.140.14.140</code></td><td>AdGuard Non-filtering</td></tr>
+        <tr><td>3</td><td><code>45.11.45.11</code></td><td>dns.sb (alt)</td></tr>
+        <tr><td>dernier recours</td><td><code>9.9.9.10</code></td><td>Quad9 No Threat Blocking — hors de France seulement</td></tr>
       </tbody>
     </table>
 
@@ -154,7 +158,7 @@ bash scripts/health-check.sh</code></pre>
         <div class="step-num">5</div>
         <div class="step-content">
           <h3>DHCP — seulement après health</h3>
-          <p>DNS1 = <code>9.9.9.10</code> · DNS2 = IP VM. Double-check avant d'appliquer.</p>
+          <p>DNS1 = <code>185.222.222.222</code> (SOS dns.sb) · DNS2 = IP VM. Double-check avant d'appliquer.</p>
         </div>
       </article>
     </div>
@@ -174,9 +178,9 @@ bash scripts/health-check.sh</code></pre>
     <table>
       <thead><tr><th>Pin</th><th>IP</th><th>Rôle</th></tr></thead>
       <tbody>
-        <tr><td>FREEBOX_DNS_1</td><td><code>9.9.9.10</code></td><td>Quad9 No Threat Blocking — SOS UDP</td></tr>
-        <tr><td>FREEBOX_DNS_2</td><td><code>194.242.2.2</code></td><td>Mullvad Unfiltered</td></tr>
-        <tr><td>FREEBOX_DNS_3</td><td><code>94.140.14.140</code></td><td>AdGuard Non-filtering</td></tr>
+        <tr><td>FREEBOX_DNS_1</td><td><code>185.222.222.222</code></td><td>dns.sb — SOS UDP (sans filtrage)</td></tr>
+        <tr><td>FREEBOX_DNS_2</td><td><code>94.140.14.140</code></td><td>AdGuard Non-filtering</td></tr>
+        <tr><td>FREEBOX_DNS_3</td><td><code>45.11.45.11</code></td><td>dns.sb (alt)</td></tr>
         <tr><td>FREEBOX_DNS_4</td><td><code>45.90.28.0</code></td><td>NextDNS — lexique dns-secure seulement</td></tr>
         <tr><td>FREEBOX_DNS_5</td><td><code>192.168.1.254</code></td><td>Passerelle Freebox LAN (exemple — adaptez à votre réseau)</td></tr>
       </tbody>
@@ -185,10 +189,11 @@ bash scripts/health-check.sh</code></pre>
     <section class="sources-section">
       <h2>Sources &amp; crédits</h2>
       <ul>
-        <li><a href="https://docs.quad9.net/services/">Quad9</a> — No Threat Blocking <code>9.9.9.10</code> (SOS #1, sans ECS)</li>
+        <li><a href="https://dns.sb/">dns.sb</a> — sans filtrage, sans log, <code>185.222.222.222</code> (SOS #1)</li>
+        <li><a href="https://docs.quad9.net/services/">Quad9</a> — No Threat Blocking <code>9.9.9.10</code> (dernier recours, retiré de France 2026-11-24)</li>
         <li><a href="https://www.reddit.com/r/dns/comments/1fv5f9u/what_dns_do_you_recommend_1111_vs_9999_vs_opendns/">r/dns</a> — débat 1.1.1.1 vs 9.9.9.9 vs OpenDNS (synthèse dans le repo)</li>
         <li><a href="https://techblog.nexxwave.eu/public-dns-malware-filters-to-be-tested-in-2025/">Nexxwave 2025</a> — benches malware DNS publics</li>
-        <li><a href="https://mullvad.net/help/dns-over-https-and-dns-over-tls">Mullvad DNS</a> — Unfiltered</li>
+        <li><a href="https://mullvad.net/en/blog/shutting-down-our-public-encrypted-dns-servers-and-sponsoring-quad9-instead">Mullvad DNS</a> — service public fermé le 2026-11-02 (retiré du projet)</li>
         <li><a href="https://adguard-dns.io/kb/general/dns-providers/">AdGuard DNS</a> — Non-filtering</li>
         <li><a href="https://blog.uncensoreddns.org/">UncensoredDNS</a> — DoT catalogue (pas DHCP SOS)</li>
         <li><a href="https://dev.freebox.fr/">Freebox OS API v8</a></li>

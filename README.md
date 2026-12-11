@@ -27,7 +27,7 @@ Guides web : [dlnraja.github.io/freebox-dns](https://dlnraja.github.io/freebox-d
 | | |
 | --- | --- |
 | **DNS1** | `192.168.1.71` ← **ce projet** |
-| **DNS2** | `9.9.9.10` (SOS Quad9, optionnel si la machine tombe) |
+| **DNS2** | `185.222.222.222` (SOS dns.sb, optionnel si la machine tombe) |
 
 4. Vérifiez : `dig @192.168.1.71 example.com` (ou `Resolve-DnsName example.com -Server 192.168.1.71`).
 
