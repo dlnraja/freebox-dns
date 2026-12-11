@@ -28,14 +28,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "config" / "uncensor" / "last-anti-degradation.json"
 
-SOS = ["9.9.9.10", "194.242.2.2", "94.140.14.140"]
+SOS = ["185.222.222.222", "94.140.14.140", "45.11.45.11"]
 DOT_HOSTS = [
-    "dns.mullvad.net",
+    "dot.sb",
+    "ns0.fdn.fr",
+    "ns1.fdn.fr",
+    "blank.dnsforge.de",
+    "ledns.eu",
+    "dot.bortzmeyer.fr",
+    "dns.aquilenet.fr",
     "open.dns0.eu",
     "dns.digitale-gesellschaft.ch",
     "anycast.uncensoreddns.org",
-    "dns10.quad9.net",
     "dns-unfiltered.adguard.com",
+]
+DOH_HOSTS = [
+    "doh.dns.sb",
+    "doh.lacontrevoie.fr",
 ]
 BLOCKLISTS = [
     "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
@@ -78,9 +87,9 @@ def http_ok(url: str, timeout: float = 45.0) -> tuple[bool, str]:
         return False, type(e).__name__
 
 
-def resolve_host(host: str) -> bool:
+def resolve_host(host: str, port: int = 853) -> bool:
     try:
-        socket.getaddrinfo(host, 853, type=socket.SOCK_STREAM)
+        socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
         return True
     except OSError:
         return False
@@ -97,13 +106,34 @@ def invariants() -> list[dict]:
     def ok(name: str, cond: bool, detail: str = "") -> None:
         checks.append({"name": name, "ok": bool(cond), "detail": detail})
 
-    pins = snap.get("pinned_fallback") or {}
-    ok("pin_sos_quad9", pins.get("FREEBOX_DNS_1") == "9.9.9.10", str(pins.get("FREEBOX_DNS_1")))
-    ident = (snap.get("pinned_identity") or {}).get("FREEBOX_DNS_1") or {}
-    lex = " ".join(ident.get("lexicon") or []).lower()
-    ok("pin_sos_no_ecs_claim", "ecs" not in lex or "no ecs" in lex, lex)
-    ok("catalog_quad9_variants", "quad9_variants" in cat and cat["quad9_variants"].get("chosen_sos") == "9.9.9.10", "")
-    ok("catalog_excludes_quad9_secured", "9.9.9.9" in (cat.get("exclude_as_primary") or []), "")
+    # The snapshot is a HISTORICAL capture (2026-09-20): its pins are stale
+    # (Mullvad dead 2026-11-02, Quad9 withdrawn from France 2026-11-24).
+    # Live pins come from the catalog — see config/upstreams/uncensoring-catalog.json.
+    ok(
+        "snapshot_superseded_note",
+        bool(snap.get("superseded_note")),
+        "historical capture (2026-09-20) must say its pins are stale",
+    )
+    sos0 = (cat.get("sos_plain") or {}).get("order") or []
+    ok("pin_sos_dnssb", sos0[:1] == ["185.222.222.222"], str(sos0[:1]))
+    ok("pin_sos_no_mullvad", "194.242.2.2" not in sos0, str(sos0))
+    dhcp_pins = json.loads((ROOT / "config/freebox/dhcp-dns.json").read_text(encoding="utf-8"))
+    ok(
+        "pin_sos_dhcp_matches_catalog",
+        (dhcp_pins.get("fallback_pins_order") or [])[:1] == sos0[:1],
+        str((dhcp_pins.get("fallback_pins_order") or [])[:1]),
+    )
+    ok(
+        "catalog_quad9_withdrawn_fr",
+        (cat.get("quad9_variants") or {}).get("status") == "withdrawn_from_france_2026-11-24"
+        and (cat.get("quad9_variants") or {}).get("chosen_sos") is None,
+        str((cat.get("quad9_variants") or {}).get("status")),
+    )
+    ok(
+        "catalog_no_mullvad_active",
+        all(e.get("id") != "mullvad" for e in (cat.get("dot_uncensoring") or []) + (cat.get("doh_uncensoring") or [])),
+        "",
+    )
     ok("catalog_community_landscape", (ROOT / "config/upstreams/community-dns-landscape.json").is_file(), "")
     ok("no_mix_sos_secure_in_plain_fallback", "9.9.9.9" not in (cat.get("plain_fallback_order") or []), "")
     ok("quad9_ops_script", (ROOT / "scripts/quad9-ops-check.py").is_file(), "")
@@ -174,12 +204,23 @@ def invariants() -> list[dict]:
     ok("blocky_querylog", "queryLog:" in blocky, "")
     ok("blocky_pihole_group", "pihole:" in blocky, "")
     ok("forward_first", "forward-first: yes" in forward, "")
-    idx_q = forward.find("9.9.9.10@853")
+    idx_q = forward.find("185.222.222.222@853")
     idx_unc = forward.find("91.239.100.100@853")
     ok(
         "forward_sos_before_uncensored",
         idx_q >= 0 and (idx_unc < 0 or idx_q < idx_unc),
-        f"q={idx_q} u={idx_unc}",
+        f"sos={idx_q} u={idx_unc}",
+    )
+    # "mullvad" may still appear in dated comments (history) — the guard is
+    # about active forwarders, so strip '#' comments before checking.
+    forward_code = "\n".join(
+        line.split("#", 1)[0] for line in forward.splitlines()
+    )
+    ok("forward_no_mullvad", "mullvad" not in forward_code.lower(), "")
+    ok(
+        "forward_quad9_last",
+        forward.find("9.9.9.10@853") > forward.find("185.222.222.222@853"),
+        "Quad9 must stay last resort in forwards",
     )
     # Generator still runs
     try:
@@ -214,6 +255,10 @@ def main() -> int:
     for host in DOT_HOSTS:
         good = resolve_host(host)
         report["checks"].append({"name": f"dot_host_{host}", "ok": good, "detail": "getaddrinfo :853"})
+
+    for host in DOH_HOSTS:
+        good = resolve_host(host, 443)
+        report["checks"].append({"name": f"doh_host_{host}", "ok": good, "detail": "getaddrinfo :443"})
 
     for url in BLOCKLISTS:
         good, detail = http_ok(url)

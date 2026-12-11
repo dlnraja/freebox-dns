@@ -1,5 +1,6 @@
 {
   "captured_at": "2026-09-20T05:40:00Z",
+  "superseded_note": "Historical capture (2026-09-20) — DO NOT treat pinned values as current. FREEBOX_DNS_2 (Mullvad 194.242.2.2) is dead since 2026-11-02 and FREEBOX_DNS_1 (Quad9 9.9.9.10) no longer serves users in France since 2026-11-24. Current pins: config/upstreams/uncensoring-catalog.json (SOS #1 = dns.sb 185.222.222.222). scripts/apply-freebox-snapshot.sh still pins the old values into .env — re-capture a fresh snapshot from the Freebox before using it. See docs/quad9.md.",
   "source": "Windows DHCP (WiFi) + Freebox OS api_version (LAN) + UDP/53 probe from Freebox VM",
   "gateway": "192.168.1.254",
   "freebox": {

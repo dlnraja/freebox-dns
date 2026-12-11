@@ -26,7 +26,7 @@
   "http_blockpage_markers": [
     "offre-illegale.anj.fr",
     "blocage.conso.gouv.fr",
-    "autorit\u00e9 nationale des jeux",
+    "autorité nationale des jeux",
     "autorite nationale des jeux",
     "site bloqu",
     "accès à ce site a été bloqué",
@@ -69,13 +69,14 @@
     "213.228.0.168"
   ],
   "control_resolvers": [
+    "45.11.45.11",
+    "185.222.222.222",
     "91.239.100.100",
     "89.233.43.71",
     "185.95.218.42",
     "185.95.218.43",
     "9.9.9.10",
     "149.112.112.10",
-    "194.242.2.2",
     "193.110.81.254",
     "146.255.56.98",
     "116.202.176.26",

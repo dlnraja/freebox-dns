@@ -16,7 +16,7 @@ Les composants tiers conservent **leurs propres licences** — vérifiez-les ava
 | **mvance/unbound** | Image Docker Unbound (amd64) | Matthew Vance | [hub.docker.com/r/mvance/unbound](https://hub.docker.com/r/mvance/unbound) | voir image |
 | **knfrmity/unbound-rpi64** | Image Unbound ARM64 (Freebox / Pi) | knfrmity (fork mvance) | [hub.docker.com/r/knfrmity/unbound-rpi64](https://hub.docker.com/r/knfrmity/unbound-rpi64) | voir image |
 | **dnsproxy** | dns-libre (DoH / DoT / DoQ) | AdGuard | [github.com/AdguardTeam/dnsproxy](https://github.com/AdguardTeam/dnsproxy) | Apache-2.0 |
-| **dnscrypt-proxy** | DNSCrypt → Quad9 nofilter | DNSCrypt project / klutchell image | [github.com/DNSCrypt/dnscrypt-proxy](https://github.com/DNSCrypt/dnscrypt-proxy) | ISC |
+| **dnscrypt-proxy** | DNSCrypt → Quad9 nofilter (dernier recours — Quad9 retiré de France 2026-11-24) | DNSCrypt project / klutchell image | [github.com/DNSCrypt/dnscrypt-proxy](https://github.com/DNSCrypt/dnscrypt-proxy) | ISC |
 | **dnscrypt-server** | LAN DNSCrypt server (profile) | jedisct1 | [github.com/DNSCrypt/dnscrypt-server-docker](https://github.com/DNSCrypt/dnscrypt-server-docker) | ISC / BSD |
 | **Blocky** | dns-secure (filtrage + UI) | 0xERR0R | [github.com/0xERR0R/blocky](https://github.com/0xERR0R/blocky) | Apache-2.0 |
 | **Docker / Compose** | Orchestration | Docker Inc. / Moby | [docs.docker.com/compose](https://docs.docker.com/compose/) | Apache-2.0 |
@@ -30,7 +30,9 @@ Les composants tiers conservent **leurs propres licences** — vérifiez-les ava
 | --- | --- | --- | --- |
 | **Pi-hole** | Gravity multi-listes, whitelist, NXDOMAIN, UI stats | DHCP Pi-hole, teleporter cloud | [pi-hole.net](https://pi-hole.net/) · [github.com/pi-hole](https://github.com/pi-hole) |
 | **uBlock Origin** | Intelligence EasyList/EasyPrivacy / annoyances via listes DNS | Filtres cosmétiques, scriptlets navigateur | [github.com/gorhill/uBlock](https://github.com/gorhill/uBlock) |
+| **dns-souverain** | Résolveur récursif local (Pi-hole + Unbound, requêtes directes aux racines ICANN, DNSSEC locale) — projet frère auto-hébergé | Son script d'install Debian/Ubuntu et ses choix DoT optionnels (Quad9 / Mullvad — morts ou retirés depuis) | [github.com/Patart50/dns-souverain](https://github.com/Patart50/dns-souverain) · [dns-souverain.fr](https://dns-souverain.fr) |
 | **NextDNS** | Bit sémantique *threat-local* (pin Freebox #4) | Cloud, profils parentaux, SafeSearch | [nextdns.io](https://nextdns.io/) |
+| **BIND9** | Autre moteur local possible (sur Raspberry Pi notamment) — cité comme alternative, le projet reste sur Unbound | Moteur non embarqué | [bind9.net](https://www.isc.org/bind/) |
 
 ---
 
@@ -59,10 +61,18 @@ Manifeste machine : [`config/blocky/lists/filter-intelligence.json`](../config/b
 
 | Service | Usage | Lien |
 | --- | --- | --- |
-| **UncensoredDNS** | Pin #1, DoT/DoH uncensoring | [uncensoreddns.org](https://blog.uncensoreddns.org/) |
-| **Digitale Gesellschaft** | Pin #2, DoT/DoH privacy CH | [digitale-gesellschaft.ch](https://www.digitale-gesellschaft.ch/dns/) |
-| **Quad9 No Threat Blocking** (`9.9.9.10`) | SOS #1 / bootstrap *unblocked*, **sans ECS** (≠ Secured `.9`, ≠ ECS `.11`/`.12`) — [docs/quad9.md](quad9.md) | [docs.quad9.net/services](https://docs.quad9.net/services/) |
-| **Mullvad DNS** | DoT/DoH unfiltered | [mullvad.net/en/help/dns-over-https-and-dns-over-tls](https://mullvad.net/en/help/dns-over-https-and-dns-over-tls) |
+| **dns.sb** | **SOS #1** (`185.222.222.222`) + DoT/DoH, sans filtrage, sans log | [dns.sb](https://dns.sb/) |
+| **FDN** | DoT/DoH, asso FR, sans filtrage (port 53 réservé aux membres) | [fdn.fr](https://www.fdn.fr/) |
+| **DNSForge Blank** | DoT/DoH/DoQ — seul profil non filtré | [dnsforge.de](https://dnsforge.de/) |
+| **ledns.eu** | DoT/DoH/DoQ, FR/UE, sans filtrage | [ledns.eu](https://ledns.eu/) |
+| **bortzmeyer.fr** | DoT/DoH/DoQ (exp.), FR, « ne ment pas » | [bortzmeyer.fr](https://www.bortzmeyer.org/dns-public.html) |
+| **Aquilenet** | DoT/DoH, FAI associatif FR, non filtré | [aquilenet.fr](https://www.aquilenet.fr/) |
+| **La Contre-Voie** | DoH seulement, asso FR, sans log | [lacontrevoie.fr](https://lacontrevoie.fr/) |
+| **dns.watch** | Port 53 seulement, DE, sans filtrage | [dns.watch](https://dns.watch/) |
+| **UncensoredDNS** | DoT/DoH uncensoring (DoT-only sur Free ISP) | [uncensoreddns.org](https://blog.uncensoreddns.org/) |
+| **Digitale Gesellschaft** | DoT/DoH privacy CH (DoT-only sur Free ISP) | [digitale-gesellschaft.ch](https://www.digitale-gesellschaft.ch/dns/) |
+| **Quad9 No Threat Blocking** (`9.9.9.10`) | Dernier recours hors de France — SOS #1 jusqu'en 2026-12-11, **retiré de France le 2026-11-24** — [docs/quad9.md](quad9.md) | [docs.quad9.net/services](https://docs.quad9.net/services/) |
+| **Mullvad DNS** | ~~DoT/DoH unfiltered~~ — service public **mort le 2026-11-02**, retiré du projet | [mullvad.net/en/blog/shutting-down-our-public-encrypted-dns-servers-and-sponsoring-quad9-instead](https://mullvad.net/en/blog/shutting-down-our-public-encrypted-dns-servers-and-sponsoring-quad9-instead) |
 | **dns0.eu OPEN** | DoT/DoH open | [dns0.eu](https://www.dns0.eu/) |
 | **Applied Privacy** | DoT | [appliedprivacy.net](https://appliedprivacy.net/) |
 | **LibreDNS** | DoT unfiltered | [libredns.gr](https://libredns.gr/) |
@@ -119,6 +129,10 @@ Scripts locaux (pas d’upload OONI) : `scripts/ooni-like-anti-lie.py`, `scripts
 
 | Source | Usage | Lien |
 | --- | --- | --- |
+| **Rawsec — « Adopt a free uncensored DNS server now! »** (2026-11-29) | Source de la révision du catalogue du 2026-12-11 (Mullvad mort, Quad9 hors de France, nouveaux amonts FDN / dns.sb / DNSForge / ledns / bortzmeyer / Aquilenet / La Contre-Voie / dns.watch) — partagé par [@noraj_rawsec](https://x.com/noraj_rawsec) dans le fil X de [@KuptoKosmos](https://x.com/KuptoKosmos/status/2131050636380664236) | [blog.raw.pm/en/adopt-free-uncensored-dns-server](https://blog.raw.pm/en/adopt-free-uncensored-dns-server/) |
+| **Cloudflare — « Le retrait forcé de 1.1.1.1 par Cloudflare en Belgique »** (2026-12-10) | 1.1.1.1 coupé en Belgique à partir du **2 janvier 2027** (tribunal de commerce de Bruxelles, DAZN / The 12th Player, astreinte 100 000 €/jour ; appel en cours ; nord de la France potentiellement touché par la géolocalisation) — post principal du fil X de [@KuptoKosmos](https://x.com/KuptoKosmos/status/2131050636380664236) | [blog.cloudflare.com/fr-fr/1111-withdrawal-from-belgium](https://blog.cloudflare.com/fr-fr/1111-withdrawal-from-belgium) |
+| **Quad9 — « Farewell, France »** (2026-10-22) | Retrait de France effectif 2026-11-24 (tribunal judiciaire de Paris, demande beIN) | [quad9.net/news/blog/au-revoir-france](https://quad9.net/news/blog/au-revoir-france/) |
+| **tinynews.be — « Cloudflare coupe son DNS en Belgique : quel impact ? »** | Synthèse FR du retrait Cloudflare Belgique | [tinynews.be](https://tinynews.be/) |
 | **CaptainDNS — Quad9** | Guide ops FR (tests, DoH HTTP/2, pièges) → [quad9.md](quad9.md) | [captaindns.com/fr/blog/dns-9999-quad9](https://www.captaindns.com/fr/blog/dns-9999-quad9) |
 | **CaptainDNS — comparatif** | Cas d’usage publics | [captaindns.com/…/public-dns-resolver…](https://www.captaindns.com/fr/blog/public-dns-resolver-benchmark-comparison-guide) |
 | **Quad9 DoH HTTP/1.1 retirement** | HTTP/2 obligatoire depuis 2025-12-15 | [quad9.net/news/…](https://quad9.net/news/blog/doh-http-1-1-retirement/) |

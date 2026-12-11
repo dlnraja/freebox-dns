@@ -19,7 +19,7 @@ Après démarrage → [wifi-lan.md](wifi-lan.md) (DNS1 = IP du résolveur).
 1. Machine **joignable en permanence** sur le LAN (IP fixe ou bail DHCP réservé).
 2. Service DNS écoute sur **`:53`** (prod) ou vous pointez explicitement le port lab.
 3. Test depuis un autre appareil : `dig @IP_RESOLVEUR example.com`.
-4. Routeur ou interface réseau : **DNS1 = IP_RESOLVEUR**, DNS2 = `9.9.9.10` (SOS).
+4. Routeur ou interface réseau : **DNS1 = IP_RESOLVEUR**, DNS2 = `185.222.222.222` (SOS dns.sb).
 
 ## Freebox n’est pas obligatoire
 

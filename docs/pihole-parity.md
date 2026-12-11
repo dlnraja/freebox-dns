@@ -25,7 +25,7 @@ unless you explicitly want FTL DHCP / regex UI / teleporter.
 | Regex denylists | None | Regex UI | **Out of scope** — use HaGeZi wildcards / file lists |
 | Local DNS records | `hosts.*` + Unbound `a-records*.conf` | Local DNS UI | **Done via files** |
 | Gravity teleporter | — | Backup/restore | **Out of scope** — Git + volumes |
-| DHCP | Router / Freebox DHCP | Pi-hole DHCP | **Router** — DNS1=resolver, DNS2=`9.9.9.10` |
+| DHCP | Router / Freebox DHCP | Pi-hole DHCP | **Router** — DNS1=resolver, DNS2=`185.222.222.222` (dns.sb) |
 | Conditional forwarding | hosts / Unbound local-data | CF to router | **Out of scope as UI** — LAN = router / hosts pins |
 | HTTP API | Blocky API on secure `:3080` | Pi-hole API | **Documented** in [filtering.md](filtering.md#blocky-http-api-secure--3080) |
 | DoH / DoT / DoQ | dnsproxy + Blocky | Usually add-on | **Stronger than stock Pi-hole** |

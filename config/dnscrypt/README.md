@@ -1,6 +1,6 @@
 # DNSCrypt in freebox-dns
 
-Two complementary pieces (DHCP SOS untouched — still `9.9.9.10` + VM `:53`):
+Two complementary pieces (DHCP SOS untouched — still `185.222.222.222` (dns.sb) + VM `:53`):
 
 | Service | Role | Port |
 | --- | --- | --- |

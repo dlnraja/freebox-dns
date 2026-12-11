@@ -5,6 +5,24 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+
+- **Uncensored refresh (2026-12-11)** — new verified DoT/DoH upstreams from the [Rawsec article](https://blog.raw.pm/en/adopt-free-uncensored-dns-server/) (2026-11-29) + X thread: **dns.sb** (`dot.sb`, SOS #1), **FDN** (`ns0/ns1.fdn.fr`, DoT/DoH only), **DNSForge Blank** (`blank.dnsforge.de`), **ledns.eu**, **bortzmeyer.fr** (`dot.bortzmeyer.fr`), **Aquilenet** (`dns.aquilenet.fr`), **La Contre-Voie** (`doh.lacontrevoie.fr`, DoH only), **dns.watch** (plain :53 only) — all endpoints verified against official sources, see [docs/upstreams-uncensoring.md](docs/upstreams-uncensoring.md)
+- Catalog `retirements_2026`: Cloudflare `1.1.1.1` withdrawal from Belgium effective **2027-01-02** (Brussels Commercial Court, DAZN / The 12th Player, €100k/day; northern France users may also be cut off) — [docs/public-dns-landscape.md](docs/public-dns-landscape.md)
+- Docs: sibling project [dns-souverain](https://github.com/Patart50/dns-souverain) credited; BIND9 mentioned as an alternative local engine (project stays on Unbound); decentralised DNS noted as a future track
+
+### Changed
+
+- **SOS / FREEBOX_DNS pins remapped**: DNS1 = `185.222.222.222` (dns.sb), DNS2 = `94.140.14.140` (AdGuard NF), DNS3 = `45.11.45.11` (dns.sb alt); Quad9 `9.9.9.10` is now **last resort only** (withdrawn from France 2026-11-24)
+- Unbound forwards, dns-libre bootstrap/fallback, Blocky bootstrap, client profiles, DHCP JSON, `.env.example`, dnscrypt-proxy bootstrap, Windows dnsproxy template, anti-lie probe control resolvers, safe-deploy script and CI workflows updated to the new SOS order (Quad9 last, Mullvad gone)
+- Anti-degradation invariants now read live pins from the catalog instead of the historical snapshot
+
+### Removed
+
+- **Mullvad public DNS** (`dns.mullvad.net` / `194.242.2.2`) — service shut down 2026-11-02; removed from all active configs, including Unbound static `a-records` (which pinned answers to the dead IP)
+- **Quad9 as primary** (`9.9.9.10` / `dns10.quad9.net`) — withdrawn from France 2026-11-24 (Paris court, beIN request); kept as last resort only, outside France; DNSCrypt Quad9 stamps kept (no other provider stamp can be invented)
+- Not integrated (endpoints not verifiable on an official source, 2026-12-11): ShaftInc.fr, OpenNIC DE DoT hostnames, chenu.ch — documented in [docs/upstreams-uncensoring.md](docs/upstreams-uncensoring.md)
+
 ### Fixed
 
 - CI: Blocky YAML CRLF drift on Linux runners (`.gitattributes` eol=lf)

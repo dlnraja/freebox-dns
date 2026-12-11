@@ -152,7 +152,7 @@ def main() -> int:
             "dnscrypt_proxy": f"{host}:{env_int('DNSCRYPT_PROXY_PORT', 5359)}",
             "dnscrypt_server": f"{host}:{env_int('DNSCRYPT_LIBRE_PORT', 8443)} (profile dnscrypt-server)",
         },
-        "sos_plain": ["9.9.9.10", "194.242.2.2", "94.140.14.140"],
+        "sos_plain": ["185.222.222.222", "94.140.14.140", "45.11.45.11"],
         "cert": "certs/server.crt (self-signed — install/trust on clients for DoH/DoT)",
         "dnscrypt": {
             "proxy": f"{host}:{env_int('DNSCRYPT_PROXY_PORT', 5359)}",
@@ -162,7 +162,7 @@ def main() -> int:
         },
         "freebox_os": {
             "dhcp_dns1_resolver": host,
-            "dhcp_dns2_sos": "9.9.9.10",
+            "dhcp_dns2_sos": "185.222.222.222",
             "modes_doc": "docs/modes.md",
         },
     }
@@ -222,12 +222,12 @@ Transports: **Do53 · DoH · DoT · DoQ · DNSCrypt** — [docs/encrypted-dns.md
 | Extra | Endpoint |
 | --- | --- |
 | **DoQ** (uncensored) | `quic://{host}:{personalities['uncensored'].get('doq','').split(':')[-1] if personalities['uncensored'].get('doq') else '8853'}` |
-| **DNSCrypt proxy** | `{host}:{dnscrypt_port}` (Do53→DNSCrypt→Quad9 nofilter) |
+| **DNSCrypt proxy** | `{host}:{dnscrypt_port}` (Do53→DNSCrypt→Quad9 nofilter, last resort — Quad9 withdrawn from France 2026-11-24) |
 | **DNSCrypt server** | `{host}:{server_port}` / `dnscrypt-stamp.txt` (after `scripts/dnscrypt-server-init.sh`) |
 
 ## Freebox OS / Wi-Fi
 
-1. DHCP (après health VM) : DNS1=`9.9.9.10` (SOS), DNS2=`{host}` (**VM Freebox** uncensored `:53` — pas le PC).
+1. DHCP (après health VM) : DNS1=`185.222.222.222` (SOS), DNS2=`{host}` (**VM Freebox** uncensored `:53` — pas le PC).
 2. Choix de mode : coller l’URL DoH du tableau (navigateur / app).
 3. iOS/macOS : `apple-doh-<mode>.mobileconfig`.
 4. Firefox : `firefox-policies-<mode>.json`.

@@ -3,6 +3,8 @@
 Quand « tous les DNS publics » tombent, la VM Freebox doit encore répondre
 avec ce qu'elle connaît déjà (hosts + Unbound local-data + cache serve-expired).
 
+> **Pourquoi un résolveur local, en décembre 2026 :** Quad9 a quitté la France le 24 novembre 2026, Mullvad a fermé son DNS public le 2 novembre 2026, et Cloudflare coupe `1.1.1.1` en Belgique le **2 janvier 2027** (tribunal de commerce de Bruxelles, DAZN / The 12th Player) — avec un risque de coupure aussi dans le nord de la France (géolocalisation IP). Les résolveurs publics « gratuits » disparaissent pays par pays dès qu'un tribunal exige un blocage DNS. Un résolveur local (Unbound + DoT vers des amonts associatifs) ne dépend d'aucun d'eux. Détail : [public-dns-landscape.md](public-dns-landscape.md).
+
 ## Chaîne (ordre strict)
 
 ```text
@@ -26,7 +28,7 @@ Client LAN
   │
   ▼
 3. FALLBACK dns-libre seulement si Unbound est DOWN
-   DoH/DoT puis plain SOS (9.9.9.10 / Mullvad / AdGuard)
+   DoH/DoT puis plain SOS (185.222.222.222 / 94.140.14.140 / 45.11.45.11 — Quad9 en dernier recours, retiré de France 2026-11-24)
 ```
 
 Les fallbacks dns-libre **ne** sauvent **pas** le cas « Unbound up, tous les DoT morts » —

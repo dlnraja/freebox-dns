@@ -48,7 +48,7 @@ Arrêt : `Ctrl+C`. Pour un service permanent : [Install-DnsResolver.ps1](../scri
 | Oui | Non (stack Pi/VM) |
 | --- | --- |
 | hosts.critical / local / generated | Unbound serve-expired + local-data |
-| DoT Mullvad / Quad9 / AdGuard / … | Modes Blocky malware / antipub / secure |
+| DoT dns.sb / FDN / Quad9 (dernier recours) / AdGuard / … | Modes Blocky malware / antipub / secure |
 | Cache dnsproxy + fallbacks SOS | UI Blocky `:3080` |
 
 Pour peupler les hosts anti-lie (optionnel, Python) :

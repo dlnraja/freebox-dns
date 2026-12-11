@@ -62,13 +62,15 @@ else
   echo WARN_OR_FAIL
 fi
 
-# Quad9 SOS / DoH HTTP/2 (CaptainDNS + Quad9 retirement notice)
+# Quad9 ops (last resort since the 2026-11-24 withdrawal from France):
+# informational only — must NOT fail the health check from France.
+# See docs/quad9.md.
 if command -v python3 >/dev/null; then
-  echo "== Quad9 ops (SOS .10 + DoH HTTP/2) =="
+  echo "== Quad9 ops (last resort .10 + DoH HTTP/2, informational) =="
   if python3 "$(dirname "$0")/quad9-ops-check.py"; then
     echo OK
   else
-    echo FAIL; fail=1
+    echo WARN_OR_FAIL
   fi
 fi
 

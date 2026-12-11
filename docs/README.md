@@ -24,7 +24,7 @@ Freebox / Docker / votre salon précis ne sont **pas** des prérequis.
 | [resilience.md](resilience.md) | Local-first Unbound / hosts |
 | [encrypted-dns.md](encrypted-dns.md) | Do53 / DoH / DoT / DoQ / DNSCrypt |
 | [anti-lie-dns.md](anti-lie-dns.md) | Anti–DNS menteur |
-| [quad9.md](quad9.md) | SOS `9.9.9.10` |
+| [quad9.md](quad9.md) | Ancien SOS, dernier recours (retiré de France 2026-11-24) |
 | [dns-analysis.md](dns-analysis.md) | Analyse des pins |
 | [CREDITS.md](CREDITS.md) | Sources & crédits |
 

@@ -15,4 +15,4 @@
 ## Test plan
 
 - [ ] `dig @HOST_IP …` (or lab ports) for affected modes
-- [ ] If DHCP/docs touched: DNS1 = resolver, DNS2 = `9.9.9.10`
+- [ ] If DHCP/docs touched: DNS1 = resolver, DNS2 = `185.222.222.222` (SOS dns.sb)

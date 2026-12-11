@@ -138,7 +138,7 @@ jobs:
         run: |
           set -euo pipefail
           fail=0
-          for ip in 9.9.9.10 194.242.2.2 94.140.14.140; do
+          for ip in 185.222.222.222 94.140.14.140 45.11.45.11; do
             echo "DNS SOS $ip"
             if dig @"$ip" example.com +time=3 +tries=1 +short | grep -qE '^[0-9.]+'; then echo OK
             else echo FAIL "$ip"; fail=$((fail+1)); fi
@@ -147,7 +147,8 @@ jobs:
             dig @"$ip" example.com +time=2 +tries=1 +short >/dev/null 2>&1 || echo "WARN soft plain $ip"
           done
           for host in \
-            dns.mullvad.net open.dns0.eu dns.digitale-gesellschaft.ch \
+            dot.sb ns0.fdn.fr ns1.fdn.fr blank.dnsforge.de ledns.eu \
+            dot.bortzmeyer.fr dns.aquilenet.fr open.dns0.eu dns.digitale-gesellschaft.ch \
             anycast.uncensoreddns.org unicast.uncensoreddns.org dns10.quad9.net \
             dot1.applied-privacy.net dot.libredns.gr eu1.dns.lavate.ch \
             open.public-rdns.com dns.radeksprta.eu \

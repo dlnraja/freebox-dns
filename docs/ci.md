@@ -29,13 +29,13 @@ Workflows live in `.github/workflows/`. None of them poll a live Freebox.
 ```bash
 pip install pyyaml   # for conf-lint
 python3 scripts/ci-conf-lint.py
-python3 scripts/ci-assert-product.py    # DNS1=HOST_IP, DNS2=9.9.9.10
+python3 scripts/ci-assert-product.py    # DNS1=HOST_IP, DNS2=185.222.222.222
 python3 scripts/assert-lan-only.py
 bash scripts/verify-unbound-forwards.sh
 ANTI_DEGRADATION_INVARIANTS_ONLY=1 python3 scripts/anti-degradation-check.py
 ```
 
-Product DHCP: **DNS1 = `HOST_IP`**, **DNS2 = `9.9.9.10`**.  
+Product DHCP: **DNS1 = `HOST_IP`**, **DNS2 = `185.222.222.222`**.  
 Pin `FREEBOX_DNS_1` = SOS inventory label — not DHCP DNS1.
 
 No silent `git push || true` — scheduled fixes open **PRs** or **issues**.

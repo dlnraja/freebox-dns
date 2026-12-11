@@ -82,7 +82,7 @@
         <article class="card">
           <img class="card-icon" src="assets/warning-sos.svg" width="64" height="64" alt="">
           <h3>Wi‑Fi / LAN</h3>
-          <p>DNS1 = IP du résolveur, DNS2 = SOS 9.9.9.10 — tout routeur.</p>
+          <p>DNS1 = IP du résolveur, DNS2 = SOS 185.222.222.222 (dns.sb) — tout routeur.</p>
           <a class="card-link" href="guides/wifi-lan.html">Configurer le LAN →</a>
         </article>
         <article class="card">
@@ -120,7 +120,7 @@ flowchart TB
   wifi[Clients Wi-Fi / Ethernet]
   dhcp[Routeur DHCP]
   box[Résolveur freebox-dns]
-  sos[SOS 9.9.9.10]
+  sos[SOS 185.222.222.222 (dns.sb)]
 
   wifi --> dhcp
   dhcp -->|DNS1| box
@@ -155,7 +155,7 @@ flowchart TB
       <img class="callout-icon" src="assets/warning-sos.svg" width="48" height="48" alt="">
       <div>
         <h3>Règle DHCP / Wi‑Fi</h3>
-        <p>Après health-check VM : <strong>DNS1 = 9.9.9.10</strong> (Quad9 No Threat Blocking, sans ECS), <strong>DNS2 = IP de la VM</strong>. Le PC n'est pas le résolveur.</p>
+        <p>Après health-check VM : <strong>DNS1 = 185.222.222.222</strong> (dns.sb, sans filtrage), <strong>DNS2 = IP de la VM</strong>. Le PC n'est pas le résolveur.</p>
         <a href="guides/wifi-lan.html">Guide Wi‑Fi / LAN →</a>
         ·
         <a href="guides/dhcp-safe.html">DHCP sûr →</a>

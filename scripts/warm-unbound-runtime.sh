@@ -19,7 +19,7 @@ HOST_IP="${HOST_IP:-127.0.0.1}"
 TARGETS=(
   example.com github.com raw.githubusercontent.com api.github.com
   registry-1.docker.io auth.docker.io cloud.debian.org
-  dns.mullvad.net dns10.quad9.net
+  dot.sb ns0.fdn.fr
   wikipedia.org fr.wikipedia.org proton.me signal.org
 )
 

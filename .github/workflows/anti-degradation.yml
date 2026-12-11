@@ -88,7 +88,7 @@ jobs:
             echo
             echo "### Next steps"
             echo "1. Inspect failed checks (SOS digs as **DNS2 filet**, blocklist HTTP, Pages, lan-only / product invariants)."
-            echo "2. Remember: DHCP **DNS1 = HOST_IP** (resolver), **DNS2 = 9.9.9.10** (SOS). Pin \`FREEBOX_DNS_1\` is the SOS inventory label, not DHCP DNS1."
+            echo "2. Remember: DHCP **DNS1 = HOST_IP** (resolver), **DNS2 = 185.222.222.222** (SOS dns.sb). Pin \`FREEBOX_DNS_1\` is the SOS inventory label, not DHCP DNS1."
             echo "3. Re-run \`python3 scripts/anti-degradation-check.py\` and \`python3 scripts/ci-assert-product.py\` locally."
             echo "4. Fix pins/catalog/Blocky or replace dead upstreams."
           } > "$BODY_FILE"

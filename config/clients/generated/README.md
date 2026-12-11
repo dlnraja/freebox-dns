@@ -13,12 +13,12 @@ Transports: **Do53 · DoH · DoT · DoQ · DNSCrypt** — [docs/encrypted-dns.md
 | Extra | Endpoint |
 | --- | --- |
 | **DoQ** (uncensored) | `quic://192.168.1.71:8853` |
-| **DNSCrypt proxy** | `192.168.1.71:5359` (Do53→DNSCrypt→Quad9 nofilter) |
+| **DNSCrypt proxy** | `192.168.1.71:5359` (Do53→DNSCrypt→Quad9 nofilter, last resort — Quad9 withdrawn from France 2026-11-24) |
 | **DNSCrypt server** | `192.168.1.71:8443` / `dnscrypt-stamp.txt` (after `scripts/dnscrypt-server-init.sh`) |
 
 ## Freebox OS / Wi-Fi
 
-1. DHCP (après health VM) : DNS1=`9.9.9.10` (SOS), DNS2=`192.168.1.71` (**VM Freebox** uncensored `:53` — pas le PC).
+1. DHCP (après health VM) : DNS1=`185.222.222.222` (SOS), DNS2=`192.168.1.71` (**VM Freebox** uncensored `:53` — pas le PC).
 2. Choix de mode : coller l’URL DoH du tableau (navigateur / app).
 3. iOS/macOS : `apple-doh-<mode>.mobileconfig`.
 4. Firefox : `firefox-policies-<mode>.json`.

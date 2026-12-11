@@ -75,9 +75,9 @@ upstreams:
 connectIPVersion: dual
 
 bootstrapDns:
-  - tcp+udp:9.9.9.10
-  - tcp+udp:194.242.2.2
+  - tcp+udp:185.222.222.222
   - tcp+udp:94.140.14.140
+  - tcp+udp:45.11.45.11
 
 # 1) LOCAL truthful hosts BEFORE any denylist (anti–DNS menteur)
 hostsFile:
@@ -236,7 +236,7 @@ def main() -> int:
         },
         "dhcp": {
             "dns1": "HOST_IP (uncensored / dns-libre :53 prod)",
-            "dns2_sos": "9.9.9.10",
+            "dns2_sos": "185.222.222.222",
             "note": "DNS1 = this project. DNS2 = SOS if the host is down. Other modes via DoH / alternate ports.",
         },
     }

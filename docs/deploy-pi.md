@@ -30,7 +30,7 @@ Sur **n’importe quel** routeur (Freebox ou autre) :
 | | |
 | --- | --- |
 | **DNS1** | IP du Pi |
-| **DNS2** | `9.9.9.10` (SOS) |
+| **DNS2** | `185.222.222.222` (SOS dns.sb) |
 
 Guide : [wifi-lan.md](wifi-lan.md) · hub : [deploy.md](deploy.md).
 
